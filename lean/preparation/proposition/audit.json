@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The count is defined at all natural heights. The OEIS offset starts at one and the recurrence only uses heights four and higher.",
+      "clause": "count-domain",
+      "conclusion": "The Finset filter cardinality counts each qualifying map once and supplies the literal sequence value a(n).",
+      "definitions": "Fin n times Fin 5 specifies the rectangle and Fin 4 specifies the available labels zero through three.",
+      "dependencies": "This clause uses the finite function universe and filtering from Mathlib, with no reference to the upstream recurrence.",
+      "hypotheses": "A map is selected exactly when it satisfies the one-defect predicate and the row-major first-occurrence predicate together.",
+      "nonvacuity": "The source displays positive counts, including a(4)=568 and a(8)=5440. A finite count is well-defined even when its filter is empty.",
+      "quantifiers": "For each admitted natural height, a(n) counts over the finite universe of maps from the cells to the palette.",
+      "scope_and_credit": "A229575 NAME gives the count. R. H. Hardin is credited for the sequence entry, dated 26 September 2013.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No endpoints wrap across a boundary. A dimension of size one removes the constructors that would need a step in that dimension.",
+      "clause": "free-king-bonds",
+      "conclusion": "The two diagonal orientations have different endpoint pairs, and each unordered king bond has one constructor witness.",
+      "definitions": "The endpoint coordinates give horizontal, vertical, diagonal and antidiagonal pairs by changing each relevant index by one.",
+      "dependencies": "The endpoint embeddings use Fin bounds and elementary arithmetic handled by Mathlib omega.",
+      "hypotheses": "Each constructor permits a step only when both endpoints fit inside the finite row and column bounds.",
+      "nonvacuity": "The first admitted rectangle has eight rows and five columns, so every listed orientation has admissible edges.",
+      "quantifiers": "The bond set ranges over all local neighbor pairs of the rectangle. Its four constructor families index the pairs once.",
+      "scope_and_credit": "A229575 NAME specifies the four directions. The problem archive describes the free rectangular boundary and one occurrence per bond.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coloring with zero monochromatic bonds or with two or more is excluded by unique existence.",
+      "clause": "unique-defect",
+      "conclusion": "This condition implements exactly one same-color bond and distinguishes it from counting same-color cells.",
+      "definitions": "A monochromatic bond means equality of the two Fin 4 values at its named endpoints.",
+      "dependencies": "The defect predicate uses only endpoint equality and unique existence over the previously defined king bonds.",
+      "hypotheses": "Membership in the counted set requires existence of a monochromatic edge together with uniqueness of that edge.",
+      "nonvacuity": "A four-color parity pattern on the rectangle makes all bonds bichromatic. Giving its top-left cell its right neighbor's color creates one defect.",
+      "quantifiers": "For each candidate coloring, the unique-existence quantifier ranges over the entire finite bond type.",
+      "scope_and_credit": "The frozen sentence defines a defect. Its required multiplicity comes from exactly one defect in the frozen statement and exactly one mistake in OEIS NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonempty accepted word starts with zero. The condition allows an unused tail of palette labels without requiring all four to occur.",
+      "clause": "canonical-colours",
+      "conclusion": "Relabeling by first occurrence gives one representative per color orbit while retaining all cell positions.",
+      "definitions": "finProdFinEquiv.symm decodes a row-major index using the column as the fast coordinate. The lower-label witnesses order first appearances.",
+      "dependencies": "The definition uses the standard finite product equivalence and the usual orders on the two Fin types.",
+      "hypotheses": "The condition tests only labels below a color that occurs, so the palette may be used up to the last first appearance.",
+      "nonvacuity": "Relabeling the one-defect coloring by order of first occurrence preserves color equality at every bond and makes it canonical.",
+      "quantifiers": "Each flattened cell index and every palette label below its color are quantified. An earlier index must witness each smaller label.",
+      "scope_and_credit": "The normalization follows the OEIS NAME row-major rule, which applies to the sequence itself and is independent of the recurrence's credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Height seven is excluded and height eight is admitted. At eight, the four predecessor heights are seven, six, five and four.",
+      "clause": "height-threshold",
+      "conclusion": "The equality is asserted at each admitted height and the source's empirical assertion is the positive direction of the Lean target.",
+      "definitions": "Here n measures the number of rows, with five columns fixed for every occurrence of the count.",
+      "dependencies": "The guard uses the ordinary natural-number order and ensures that the predecessor subtractions are untruncated.",
+      "hypotheses": "The only parameter assumption for the recurrence is 7 < n. There is no finite upper limit or auxiliary condition.",
+      "nonvacuity": "There is an admitted height, namely eight, and all greater natural heights are admitted as well.",
+      "quantifiers": "The statement quantifies universally over natural heights, and the implication imposes the exact printed strict threshold.",
+      "scope_and_credit": "A229575 FORMULA first empirical line gives n>7. A229578 FORMULA column five repeats the same bound for the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height eight, the smallest argument is four, inside the source's indexing range. There is no natural-number truncation in the signed arithmetic.",
+      "clause": "integer-recurrence",
+      "conclusion": "The left side is the current count. The four preceding counts appear with coefficients positive six, negative thirteen, positive twelve and negative four.",
+      "definitions": "Explicit coercions send natural count values to integers before the addition, subtraction and multiplication are performed.",
+      "dependencies": "The frozen target needs only its count definitions and integer arithmetic. The separate solution cites HardinA229575.result after aligning the counts.",
+      "hypotheses": "The domain and the strict height guard come from the surrounding proposition. There are no assumed initial values in the Lean antecedent.",
+      "nonvacuity": "The first admissible source instance evaluates to a(8)=5440 from the four preceding printed values.",
+      "quantifiers": "For every row count passing the height guard, all five occurrences use the same literal sequence at the specified heights.",
+      "scope_and_credit": "The A229575 first empirical line is unsigned and undated. Barker's credit on the following line belongs to the distinct generating function.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "284113826678f2d99e58de6f397cbbdd4f317384ce4e1d3c54caa45b47357b5c",
+  "repository": "lean4human/L4H-20261210-123045-FBBB-oeis-a229575-width-five-one-defect-recurrence",
+  "reviewer_operation": "site-review-vJ-Zs4CuwyUJoZ_f7oZPGn-TiKqJYxP6WpmKdcXvaZ4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses jointly account for the full first empirical line of OEIS A229575 and its count from NAME: the n-by-five four-color domain, four free-boundary bond directions, exactly one defect, row-major canonical labels, every natural n>7, and the exact signed recurrence over integers. OFFSET starts the sequence at one and imposes no extra restriction on any admitted recurrence instance. The Barker generating function is a separate source statement, and A229578 column five repeats this recurrence.",
+  "source_digest": "34beeafe5948ba6d09ef9ccb4bb1ab805e084319497336ad044c0defd2486a6b",
+  "target_id": "proposition"
+}
