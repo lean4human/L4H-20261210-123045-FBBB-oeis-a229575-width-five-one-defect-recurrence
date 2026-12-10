@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123045-FBBB-oeis-a229575-width-five-one-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ count colourings of an $n\\times 5$ grid with colours from $\\{0,1,2,3\\}$, exactly one defect and the row-major colour convention below. Does the empirical recurrence in OEIS A229575 hold for every natural number $n>7$?\n\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+          "title": "The width-five recurrence for one-defect four-colourings (OEIS A229575)",
+          "value": "The recurrence determines all later counts from the first seven and gives an exact law for the number of one-defect colourings as rows are added."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 $n\\times 5$ 网格满足下述逐行颜色编号约定、恰有一个缺陷的染色数，可用颜色为 $\\{0,1,2,3\\}$。OEIS A229575 的下列经验递推式是否对每个自然数 $n>7$ 都成立？\n\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+          "title": "宽度为五的单缺陷四染色计数递推（OEIS A229575）",
+          "value": "递推式由前七项确定数列后续各项，给出恰有一条同色边的染色数随网格高度变化的精确规律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229575, FORMULA (%F), first empirical line, “Empirical: a(n) = 6*a(n-1) - 13*a(n-2) + 12*a(n-3) - 4*a(n-4) for n>7.” NAME (%N) defines the count and OFFSET (%O) starts it at 1. The AUTHOR date is the entry date.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited for the sequence entry. The archived recurrence line has no separate attribution or date. TrureTuring formally proves the entire width-five recurrence for all natural n > 7 in HardinA229575.result at the cited revision.",
+        "revision": "e646b12bd47005507c0252f5b53fd4f16f136a34",
+        "sha256": "34beeafe5948ba6d09ef9ccb4bb1ab805e084319497336ad044c0defd2486a6b"
+      },
+      "state": "preparing",
+      "target_digest": "57515e4451b0829b1630f9a4b408c830d013a4908538f1d104505286c31e8da1"
+    }
+  }
 }
