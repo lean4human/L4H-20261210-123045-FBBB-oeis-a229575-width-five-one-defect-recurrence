@@ -24,6 +24,30 @@
           "value": "递推式由前七项确定数列后续各项，给出恰有一条同色边的染色数随网格高度变化的精确规律。"
         }
       },
+      "review": {
+        "boundary_cases": "Natural heights up to seven are outside the guard. At height eight, the predecessors are seven through four, and free boundaries permit no wrap-around bonds.",
+        "correspondence": {
+          "conclusion": "The integer count at height n equals six times the preceding count minus thirteen times the second preceding count plus twelve times the third minus four times the fourth.",
+          "correspondence": "The four Lean edge constructors give the finite king bonds, existence and uniqueness give one defect, the earlier-smaller-color rule gives normalization, and the integer equality gives the source recurrence.",
+          "definitions": "a(n) is the finite number of canonical palette-four maps on n rows and five columns with exactly one monochromatic horizontal, vertical, diagonal or antidiagonal bond.",
+          "hypotheses": "The height is natural and greater than seven. The grid has free boundaries, each bond occurs once, and first appearances are ordered by the row-major scan.",
+          "reviewer": "site-review-vJ-Zs4CuwyUJoZ_f7oZPGn-TiKqJYxP6WpmKdcXvaZ4",
+          "scope": "A229578 column five is the same claim. Barker’s generating-function identity, other widths, the seven-column bundle and the square-grid recurrence are outside this target.",
+          "source_statement": "The first empirical FORMULA line in OEIS A229575 states the signed recurrence for a(n) for n>7. NAME defines a(n) and OFFSET starts the data at one."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and defines its finite count directly. The separate Solution.lean uses the pinned TrureTuring theorem after transporting the count.",
+        "domains": "Rows and columns are finite coordinates, colors are Fin 4, the cardinality is natural, and all arithmetic in the displayed equality is integer arithmetic.",
+        "evidence": {
+          "audit_sha256": "61f044007ea9085eca76b89b8306ad12a1226e967b835ce9515b7e4dbcf0e286",
+          "owner_pull_request": 1,
+          "proposal_sha256": "284113826678f2d99e58de6f397cbbdd4f317384ce4e1d3c54caa45b47357b5c"
+        },
+        "nonvacuity": "Height eight satisfies the guard, and a parity coloring with a single corner recoloring yields a valid one-defect map after canonical renaming. The OEIS terms also show a nonempty counting problem.",
+        "preparer": "site-publication-e646b12bd47005507c0252f5b53fd4f16f136a34",
+        "reviewer": "site-review-vJ-Zs4CuwyUJoZ_f7oZPGn-TiKqJYxP6WpmKdcXvaZ4",
+        "source_sha256": "34beeafe5948ba6d09ef9ccb4bb1ab805e084319497336ad044c0defd2486a6b",
+        "target_digest": "57515e4451b0829b1630f9a4b408c830d013a4908538f1d104505286c31e8da1"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "e646b12bd47005507c0252f5b53fd4f16f136a34",
         "sha256": "34beeafe5948ba6d09ef9ccb4bb1ab805e084319497336ad044c0defd2486a6b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "57515e4451b0829b1630f9a4b408c830d013a4908538f1d104505286c31e8da1"
     }
   }

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ count colourings of an $n\\times 5$ grid with colours from $\\{0,1,2,3\\}$, exactly one defect and the row-major colour convention below.",
+      "id": "count-domain",
+      "lean_fragment": "noncomputable def hardinA229575Count (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun f : Fin n × Fin k → Fin 4 =>\n    hardinA229575OneDefect f ∧ hardinA229575Normal f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bonds join horizontally, vertically, diagonally or antidiagonally adjacent cells. Each bond is counted once and the boundaries are free.",
+      "id": "free-king-bonds",
+      "lean_fragment": "inductive HardinA229575Edge (n k : ℕ)\n  | H (i : Fin n) (j : Fin (k - 1))\n  | V (i : Fin (n - 1)) (j : Fin k)\n  | D (i : Fin (n - 1)) (j : Fin (k - 1))\n  | A (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef hardinA229575Lo {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef hardinA229575Hi {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\ndef hardinA229575Endpoint₀ {n k : ℕ} : HardinA229575Edge n k → Fin n × Fin k\n  | .H i j => (i, hardinA229575Lo j)\n  | .V i j => (hardinA229575Lo i, j)\n  | .D i j => (hardinA229575Lo i, hardinA229575Lo j)\n  | .A i j => (hardinA229575Lo i, hardinA229575Hi j)\n\ndef hardinA229575Endpoint₁ {n k : ℕ} : HardinA229575Edge n k → Fin n × Fin k\n  | .H i j => (i, hardinA229575Hi j)\n  | .V i j => (hardinA229575Hi i, j)\n  | .D i j => (hardinA229575Hi i, hardinA229575Hi j)\n  | .A i j => (hardinA229575Hi i, hardinA229575Lo j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A defect is a bond whose two cells have the same colour.",
+      "id": "unique-defect",
+      "lean_fragment": "def hardinA229575Mono {n k : ℕ} (f : Fin n × Fin k → Fin 4)\n    (e : HardinA229575Edge n k) : Prop :=\n  f (hardinA229575Endpoint₀ e) = f (hardinA229575Endpoint₁ e)\n\ndef hardinA229575OneDefect {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  ∃! e : HardinA229575Edge n k, hardinA229575Mono f e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read cells row by row, from left to right within each row. The distinct colours that occur must first appear in the order $0,1,2,3$, stopping once all used colours have appeared. This selects one colouring per relabelling of the colours. Cell positions remain distinct.",
+      "id": "canonical-colours",
+      "lean_fragment": "def hardinA229575Normal {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  ∀ (i : Fin (n * k)) (b : Fin 4), b < f (finProdFinEquiv.symm i) →\n    ∃ j : Fin (n * k), j < i ∧ f (finProdFinEquiv.symm j) = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the empirical recurrence in OEIS A229575 hold for every natural number $n>7$?",
+      "id": "height-threshold",
+      "lean_fragment": "∀ n : ℕ, 7 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "    (hardinA229575Count n 5 : ℤ) =\n      6 * (hardinA229575Count (n - 1) 5 : ℤ) -\n      13 * (hardinA229575Count (n - 2) 5 : ℤ) +\n      12 * (hardinA229575Count (n - 3) 5 : ℤ) -\n      4 * (hardinA229575Count (n - 4) 5 : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e646b12bd47005507c0252f5b53fd4f16f136a34",
+  "reading": {
+    "en": {
+      "contribution": "The target states the exact integer recurrence for every natural height greater than seven in width five. TrureTuring has a formal proof of this full recurrence.",
+      "credit": "R. H. Hardin is credited for the OEIS sequence entry of 26 September 2013. The first empirical recurrence has no separate byline or date. TrureTuring is credited for the pinned proof.",
+      "motivation": "Count four-colorings of a free-boundary king strip in which exactly one bond is monochromatic, identifying color relabelings.",
+      "statement": "Let $a(n)$ count colourings of an $n\\times 5$ grid with colours from $\\{0,1,2,3\\}$, exactly one defect and the row-major colour convention below. Does the empirical recurrence in OEIS A229575 hold for every natural number $n>7$?\n\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+      "title": "The width-five recurrence for one-defect four-colourings (OEIS A229575)"
+    },
+    "zh": {
+      "contribution": "冻结命题要求宽度为五时递推式对每个大于七的自然高度成立，并在整数中解释运算。TrureTuring 已给出这一完整命题的形式化解答。",
+      "credit": "R. H. Hardin 是 2013 年 9 月 26 日署期的 OEIS 数列条目作者。首条经验递推无单独署名或日期。固定版本的证明归功于 TrureTuring。",
+      "motivation": "计数自由边界王步网格中恰有一条同色边的四染色，并按颜色重标记识别等价的染色。",
+      "statement": "设 $a(n)$ 为 $n\\times 5$ 网格满足下述逐行颜色编号约定、恰有一个缺陷的染色数，可用颜色为 $\\{0,1,2,3\\}$。OEIS A229575 的下列经验递推式是否对每个自然数 $n>7$ 都成立？\n\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+      "title": "宽度为五的单缺陷四染色计数递推（OEIS A229575）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123045-FBBB-oeis-a229575-width-five-one-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "Natural heights up to seven are outside the guard. At height eight, the predecessors are seven through four, and free boundaries permit no wrap-around bonds.",
+    "correspondence": {
+      "conclusion": "The integer count at height n equals six times the preceding count minus thirteen times the second preceding count plus twelve times the third minus four times the fourth.",
+      "correspondence": "The four Lean edge constructors give the finite king bonds, existence and uniqueness give one defect, the earlier-smaller-color rule gives normalization, and the integer equality gives the source recurrence.",
+      "definitions": "a(n) is the finite number of canonical palette-four maps on n rows and five columns with exactly one monochromatic horizontal, vertical, diagonal or antidiagonal bond.",
+      "hypotheses": "The height is natural and greater than seven. The grid has free boundaries, each bond occurs once, and first appearances are ordered by the row-major scan.",
+      "reviewer": "site-review-vJ-Zs4CuwyUJoZ_f7oZPGn-TiKqJYxP6WpmKdcXvaZ4",
+      "scope": "A229578 column five is the same claim. Barker’s generating-function identity, other widths, the seven-column bundle and the square-grid recurrence are outside this target.",
+      "source_statement": "The first empirical FORMULA line in OEIS A229575 states the signed recurrence for a(n) for n>7. NAME defines a(n) and OFFSET starts the data at one."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and defines its finite count directly. The separate Solution.lean uses the pinned TrureTuring theorem after transporting the count.",
+    "domains": "Rows and columns are finite coordinates, colors are Fin 4, the cardinality is natural, and all arithmetic in the displayed equality is integer arithmetic.",
+    "nonvacuity": "Height eight satisfies the guard, and a parity coloring with a single corner recoloring yields a valid one-defect map after canonical renaming. The OEIS terms also show a nonempty counting problem.",
+    "preparer": "site-publication-e646b12bd47005507c0252f5b53fd4f16f136a34",
+    "reviewer": "site-review-vJ-Zs4CuwyUJoZ_f7oZPGn-TiKqJYxP6WpmKdcXvaZ4",
+    "source_sha256": "34beeafe5948ba6d09ef9ccb4bb1ab805e084319497336ad044c0defd2486a6b",
+    "target_digest": "57515e4451b0829b1630f9a4b408c830d013a4908538f1d104505286c31e8da1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229575, FORMULA (%F), first empirical line, “Empirical: a(n) = 6*a(n-1) - 13*a(n-2) + 12*a(n-3) - 4*a(n-4) for n>7.” NAME (%N) defines the count and OFFSET (%O) starts it at 1. The AUTHOR date is the entry date.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited for the sequence entry. The archived recurrence line has no separate attribution or date. TrureTuring formally proves the entire width-five recurrence for all natural n > 7 in HardinA229575.result at the cited revision.",
+    "revision": "e646b12bd47005507c0252f5b53fd4f16f136a34",
+    "sha256": "34beeafe5948ba6d09ef9ccb4bb1ab805e084319497336ad044c0defd2486a6b"
+  },
+  "source_digest": "34beeafe5948ba6d09ef9ccb4bb1ab805e084319497336ad044c0defd2486a6b",
+  "sources": {
+    "README.md": {
+      "sha256": "34beeafe5948ba6d09ef9ccb4bb1ab805e084319497336ad044c0defd2486a6b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The horizontal, vertical, diagonal and antidiagonal bonds of a finite grid. -/\ninductive HardinA229575Edge (n k : ℕ)\n  | H (i : Fin n) (j : Fin (k - 1))\n  | V (i : Fin (n - 1)) (j : Fin k)\n  | D (i : Fin (n - 1)) (j : Fin (k - 1))\n  | A (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef hardinA229575Lo {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef hardinA229575Hi {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\ndef hardinA229575Endpoint₀ {n k : ℕ} : HardinA229575Edge n k → Fin n × Fin k\n  | .H i j => (i, hardinA229575Lo j)\n  | .V i j => (hardinA229575Lo i, j)\n  | .D i j => (hardinA229575Lo i, hardinA229575Lo j)\n  | .A i j => (hardinA229575Lo i, hardinA229575Hi j)\n\ndef hardinA229575Endpoint₁ {n k : ℕ} : HardinA229575Edge n k → Fin n × Fin k\n  | .H i j => (i, hardinA229575Hi j)\n  | .V i j => (hardinA229575Hi i, j)\n  | .D i j => (hardinA229575Hi i, hardinA229575Hi j)\n  | .A i j => (hardinA229575Hi i, hardinA229575Lo j)\n\ndef hardinA229575Mono {n k : ℕ} (f : Fin n × Fin k → Fin 4)\n    (e : HardinA229575Edge n k) : Prop :=\n  f (hardinA229575Endpoint₀ e) = f (hardinA229575Endpoint₁ e)\n\ndef hardinA229575OneDefect {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  ∃! e : HardinA229575Edge n k, hardinA229575Mono f e\n\n/-- Every smaller colour has appeared earlier in the flattened row-major word. -/\ndef hardinA229575Normal {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  ∀ (i : Fin (n * k)) (b : Fin 4), b < f (finProdFinEquiv.symm i) →\n    ∃ j : Fin (n * k), j < i ∧ f (finProdFinEquiv.symm j) = b\n\nnoncomputable def hardinA229575Count (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun f : Fin n × Fin k → Fin 4 =>\n    hardinA229575OneDefect f ∧ hardinA229575Normal f)).card\n\n/-- The empirical recurrence in the first FORMULA line of OEIS A229575. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 < n →\n    (hardinA229575Count n 5 : ℤ) =\n      6 * (hardinA229575Count (n - 1) 5 : ℤ) -\n      13 * (hardinA229575Count (n - 2) 5 : ℤ) +\n      12 * (hardinA229575Count (n - 3) 5 : ℤ) -\n      4 * (hardinA229575Count (n - 4) 5 : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "57515e4451b0829b1630f9a4b408c830d013a4908538f1d104505286c31e8da1"
+  },
+  "target_id": "proposition"
+}
